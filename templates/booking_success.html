@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 text-center">
+<h2 class="text-success">✅ Room Booked Successfully</h2>
+
+<p>You have booked:</p>
+<h3>Room {{ room.room_number }}</h3>
+
+<a href="/rooms" class="btn btn-primary mt-3">Back to Rooms</a>
+</div>
+
+{% endblock %}

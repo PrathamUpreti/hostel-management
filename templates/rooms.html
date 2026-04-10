@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Rooms</h2>
+
+<table class="table">
+<tr>
+<th>Room</th>
+<th>Available Beds</th>
+<th>Action</th>
+</tr>
+
+{% for room in rooms %}
+<tr>
+<td>{{ room.room_number }}</td>
+<td>{{ room.available_beds }}</td>
+<td>
+{% if room.available_beds > 0 %}
+<a href="/rooms/allocate/{{ room.id }}/" class="btn btn-primary">Book</a>
+{% else %}
+<span class="text-danger">Full</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/fees" class="btn btn-success">Pay Fee</a>
+<a href="/complaint" class="btn btn-warning">Complaint</a>
+
+{% endblock %}
